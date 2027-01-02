@@ -41,6 +41,7 @@ The cards of the games and the blocks. How to set them (`cards.json`, styles): [
 | Ways to choose | tap, swipe, the arrows, the left and right keys |
 | Carousel arrows | at the middle of the card; higher only when the middle card holds bars, so they do not cover them |
 | Controls on a card | under the picture and name; they work only on the middle card, and sliding on them does not turn the carousel |
+| A switch on a card | two buttons side by side (an hourglass or stairs; VS or a heart; the faces of the computer): the chosen one is light, the other as dark as the card |
 | Choosing | only marks. The games are explained in Tutorial only |
 | Skills | each game card shows the skills it can hand out with the chosen blocks |
 

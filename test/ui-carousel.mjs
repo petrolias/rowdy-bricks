@@ -76,7 +76,7 @@ for (const [w, h] of [[320, 640], [1280, 800]]) {
   c = await kept();
   ok(c.startLevel === 2 && c.minutes === 2, tag + 'a tap and Enter pick ' + JSON.stringify(c));
   await page.locator('.games-carousel .arrow.next').click();
-  ok(await page.locator('.games-carousel .panel').evaluate(e => e.inert), tag + 'at the side the bars are not used');
+  ok(await page.locator('.games-carousel .panel:has([data-at="startLevel1"])').evaluate(e => e.inert), tag + 'at the side the bars are not used');
   ok(!errs.length, tag + errs);
   await ctx.close();
 }
@@ -86,7 +86,7 @@ for (const [w, h] of [[320, 640], [1280, 800]]) {
   const { ctx, page } = await open(b, 390, 760);
   await page.evaluate(() => { RowdyCards.cards.games.layout.phone = 'grid'; });
   await lastCard(page);
-  ok(!await page.locator('.games-carousel').count() && await page.locator('.picks.games.wide .pick').count() === await page.evaluate(() => RowdyEngine.GAMES.filter(g => g.players[1] > 1).length), 'grid: one a row on a phone');
+  ok(!await page.locator('.games-carousel').count() && await page.locator('.picks.games.wide .pick').count() === await page.evaluate(() => RowdyEngine.GAMES.filter(g => !g.variantOf && !RowdyEngine.GAMES.some(o => o.team === g.id)).length), 'grid: one a row on a phone');
   await ctx.close();
 }
 

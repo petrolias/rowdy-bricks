@@ -15,6 +15,12 @@
       });
       return H.street('#9BDCEB', '#7FD0E0') + star + stairs + doll(0, 64, 8, 40, 'happy');
     },
+    // the switch of the card it shares: stairs
+    sign: function () {
+      var INK = Looks.pen.INK;
+      return '<svg viewBox="0 0 48 48"><path d="M4 43V32H16V21H28V10H44V43Z" fill="#FFDD55" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M16 43V32M28 43V21" stroke="' + INK + '" stroke-width="2"/></svg>';
+    },
     // it never kept scores the old way
     oldScores: {}
   });

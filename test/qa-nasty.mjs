@@ -252,7 +252,7 @@ for (const screen of ['ready', 'countdown', 'play', 'roundEnd', 'matchEnd', 'bad
   await page.locator('#bar .back').click(); await page.locator('#panel [data-act=yes]').click(); ok((await st(page)).screen === 'setup', 'back');
   // Enter held down on a focused Play must not run through the cards
   await midWay(page, '#wayCpu'); await page.locator('#wayCpu').focus(); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
-  ok((await st(page)).screen === 'setup' && await page.locator('#cards').isVisible() && await page.locator('[data-cpu]').first().isVisible(), 'held Enter stays on the first card');
+  ok((await st(page)).screen === 'setup' && await page.locator('#cards').isVisible() && await page.locator('.who-card').first().isVisible(), 'held Enter stays on the first card');
   await clean(page, errs, 'setup');
   await ctx.close();
 }

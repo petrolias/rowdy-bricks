@@ -98,7 +98,7 @@
       });
       Object.keys(type.skills).forEach(function (set) { skills[set] = Object.keys(type.skills[set]); });
       return {
-        id: type.id, name: MODE_FILES.list[type.id].name, players: type.players.slice(), stars: type.stars || null,
+        id: type.id, name: MODE_FILES.list[type.id].name, players: type.players.slice(), stars: type.stars || null, team: type.team || null, variantOf: type.variantOf || null,
         board: !!RULES[type.id].board, mechanics: Object.keys(type.mechanics), skills: skills, choices: choices
       };
     });

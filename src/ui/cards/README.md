@@ -43,6 +43,7 @@ They are in [docs/game/CARDS.md](../../../docs/game/CARDS.md), with where Back, 
 | `names` | the name under the picture, or the picture alone |
 | `arrows`, `dots` | the two arrows; one dot for each card |
 | `width` | the widest a card of the carousel gets (px) |
+| `shared` | only `games`: the name of a card that games share (Speedy and Step Up), on the card and in the window |
 | `motion` | `ms`: how long a card moves. `swipe`: how far a finger moves (px) to change the card |
 | `styles` | the looks of the cards at the sides |
 

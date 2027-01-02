@@ -36,7 +36,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   }), tag + ' trophy and Info are pictures with a name');
   await pickWay(page, '#wayCpu');
   ok(await shown(page, '#cards') && await page.locator('[data-players]').count() === 0, tag + ' no count to choose against the computer');
-  ok(await page.locator('[data-cpu]').count() === 4 && await page.locator('input[name=easy]').count() === 1, tag + ' four faces, Easy only for you');
+  ok(await page.locator('[data-cpu]').count() === 0 && await page.locator('input[name=easy]').count() === 1, tag + ' no difficulty with who plays, Easy only for you');
   await looksRight(page, tag + ' who');
   await page.click('#back'); await pickWay(page, '#wayParty');
   await page.click('[data-players="4"]');
@@ -67,13 +67,13 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await page.mouse.up();
   ok(await page.locator('.abc b').isHidden() && await at() === 'V', tag + ' the big letter goes, the mark stays');
   await page.click('[data-tab=cute]'); await page.click('[data-place=candy]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 6, tag + ' the team games with two');
+  ok(await page.locator('[data-game]').count() === 5, tag + ' five cards with two');
   await looksRight(page, tag + ' game');
   await choose(page, 'game', 'coop', 'click');
   await looksRight(page, tag + ' blocks');
   await page.click('#back'); await page.click('#back');
   await page.click('[data-players="3"]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 6 && await page.locator('[data-game=coop]').count() === 1 && await page.locator('[data-game=teamspeedy]').count() === 1, tag + ' both team games with three');
+  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-way]').count() === 2 && await page.locator('[data-team]').count() === 2, tag + ' both ways and both kinds with three');
   ok(await page.locator('[data-blocks]').count() === 3 && await page.locator('[data-blocks=rowdy]').getAttribute('aria-pressed') === 'true', tag + ' two kinds of blocks and a new set, Rowdy marked');
   ok(await page.locator('.blocksask').textContent() === 'Which blocks?', tag + ' the blocks have a title');
   await choose(page, 'game', 'coop', 'click'); await choose(page, 'blocks', 'rowdy', 'click'); await page.click('#start');
@@ -96,8 +96,8 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
 { // one person with no computer plays the two games alone; Together for four
   const { ctx, page, errs } = await open(b, 390, 780, { touch: true });
   await pickWay(page, '#waySolo'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 2 && await page.locator('#start').count() === 1 &&
-    await page.locator('#start').count() === 1 && await page.locator('#dots i').count() === 3, 'Solo gets the same card, with its two games');
+  ok(await page.locator('[data-game]').count() === 1 && await page.locator('[data-way]').count() === 2 && !await page.locator('[data-team]').count() &&
+    await page.locator('#start').count() === 1 && await page.locator('#dots i').count() === 3, 'Solo gets one card, with its two ways and no team switch');
   await page.click('#back');
   ok(await page.locator('[data-place=tour]').count() === 1, 'Back from the last card goes to the places');
   await page.click('#dots button:nth-child(1)');
@@ -112,7 +112,7 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await pickWay(page, '#wayParty'); await page.click('[data-players="4"]');
   const off = () => page.evaluate(() => { const r = [...document.querySelectorAll('#step [data-players]')].map(e => e.getBoundingClientRect()), w = document.documentElement.clientWidth; return Math.abs(r[0].left - (w - r[r.length - 1].right)); });
   ok(await off() < 3, 'Party Play: the row of 2, 3 and 4 is in the middle ' + await off()); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
-  ok(await page.locator('[data-game=coop]').count() === 1, 'Together with four');
+  ok(await page.locator('[data-team="1"]').count() === 1, 'Together with four');
   await choose(page, 'game', 'coop', 'click'); await page.click('#start');
   s = await state(page);
   ok(['countdown', 'ready'].includes(s.screen) && s.match.mode === 'coop' && s.match.players.length === 4 && s.match.shared.cols === 28, 'Together for four starts');
@@ -125,9 +125,12 @@ for (const [w, h, touch] of [[390, 780, true], [844, 390, true], [1280, 720, fal
   await setKind(page, 'touch', 'click');
   await pickWay(page, '#wayParty'); await page.click('[data-players="4"]'); await page.click('#back'); // four were here before
   await pickWay(page, '#wayCpu'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
-  ok(await page.locator('[data-game]').count() === 6 && await page.locator('[data-game=coop]').count() === 1, 'Together against the computer');
+  ok(await page.locator('[data-game]').count() === 5 && await page.locator('[data-team="1"]').count() === 1, 'Together against the computer');
   await choose(page, 'game', 'coop', 'click'); await page.click('#back'); await page.click('#back');
-  await page.click('[data-cpu=hard]'); await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
+  await page.click('#next'); await page.click('[data-place=tour]'); await page.click('#next');
+  const faces = page.locator('.games-carousel .pick:has(> [aria-pressed=true]) [data-cpu]');
+  ok(await faces.count() === 4, 'four faces on the card of the game');
+  await faces.nth(2).click();
   ok(await page.locator('[data-game=coop]').getAttribute('aria-pressed') === 'true', 'a new level keeps Together');
   await choose(page, 'game', 'coop', 'click'); await page.click('#start');
   let s = await state(page);
@@ -255,7 +258,7 @@ for (const junk of ['{', 'null', '7', '"x"', '[]', '{"players":99,"mode":"x","ro
   ok((await state(page)).screen === 'setup' && await shown(page, '#cards'), 'a double click on Play starts nothing');
   await page.click('#back'); await midWay(page, '#wayCpu'); await page.locator('#wayCpu').focus();
   await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
-  ok(await page.locator('#ask').textContent() === 'How tough?', 'a held Enter goes one card');
+  ok(await page.locator('#ask').textContent() === 'Who plays?', 'a held Enter goes one card');
   ok(!errs.length, 'errors ' + errs);
   await ctx.close();
 }

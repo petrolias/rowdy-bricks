@@ -51,14 +51,14 @@
       mod.score.textContent = score;
     }
     var faster = session.fasterUntil > ui.clock;
-    // a player with a level of their own shows it with the level to reach
-    var shown = pl.goal ? pl.level + '/' + pl.goal : String((m.level || 0) + 1);
+    // a player with a level of their own shows it, with the level to reach where there is one
+    var shown = pl.goal ? pl.level + '/' + pl.goal : String(pl.level || (m.level || 0) + 1);
     var level = shown + (faster ? '!' : '');
     if (c.level !== level) {
       c.level = level;
       refit = true;
       mod.levelNum.textContent = shown;
-      ariaLabel(mod.level, 'Level ' + (pl.goal ? pl.level : shown));
+      ariaLabel(mod.level, 'Level ' + (pl.level || shown));
       setClass(mod.level, 'is-faster', faster);
     }
     renderPocket(mod);

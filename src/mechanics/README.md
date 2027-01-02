@@ -9,8 +9,8 @@ What a game type is made of. One file each; the file name is the id. One that al
 | `hotPotato` | one bomb with a fuse, thrown on by clearing |
 | `floorRise` | after a while the floor comes up |
 | `lastStanding` | who is out, who wins |
-| `timedLevels` | a level after so many seconds, or at once after so many rows |
-| `rowLevels` | alone: a level every few rows, and the points of a clear times the level |
+| `timedLevels` | a level after so many seconds, or at once after so many rows (rivals: by time only) |
+| `rowLevels` | a level every few rows, and the points of a clear times the level; rivals each have their own |
 | `scoreRace` | a time and a finish level, a level per player; the most points win |
 | `sharedBoard` | one wide board for everybody, shared score and level |
 

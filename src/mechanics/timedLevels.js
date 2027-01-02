@@ -2,7 +2,8 @@
 RowdyMechanics.add('timedLevels', { keys: ['secondsPerLevel', 'rowsPerLevel'] }, function (K, N) {
   'use strict';
 
-  function rowsOf(match) { return match.shared ? match.rows : match.players[0].stats.lines; }
+  // rivals have no rows in common: their level comes with time alone
+  function rowsOf(match) { return match.shared ? match.rows : match.players.length > 1 ? 0 : match.players[0].stats.lines; }
 
   // since the last level: how long a level lasts, when it began and the rows cleared by then
   function clock(match) { return { every: K.sec(N.secondsPerLevel), tick: match.tick, rows: rowsOf(match) }; }

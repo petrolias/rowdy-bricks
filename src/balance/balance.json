@@ -182,8 +182,9 @@
     },
     {
       "id": "solo",
-      "description": "One player alone. Earn stars by points.",
-      "players": [1, 1],  // fewest and most players
+      "description": "Everybody in their own window; the level comes with time. Alone, earn stars by points.",
+      "players": [1, 4],  // fewest and most players
+      "team": "teamspeedy",  // the same game played together: one card, with a switch
       "sameBricksForAll": false,  // false = every player gets their own bricks
       "stars": [1000, 3000, 8000],  // points for one, two and three stars
       "skills": {
@@ -197,8 +198,10 @@
     },
     {
       "id": "climb",
-      "description": "One player alone. Rows raise the level, and the points grow with it.",
-      "players": [1, 1],  // fewest and most players
+      "description": "Everybody in their own window and climbs with their own rows; the points grow with the level.",
+      "players": [1, 4],  // fewest and most players
+      "team": "coop",  // the same game played together: one card, with a switch
+      "variantOf": "solo",  // another way of that game: on its card, with a switch
       "sameBricksForAll": false,  // false = every player gets their own bricks
       "stars": [2000, 8000, 20000],  // points for one, two and three stars
       "skills": {

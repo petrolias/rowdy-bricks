@@ -19,8 +19,32 @@ test('alone: a full window ends the game and there is no winner', () => {
   assert.equal(match.players[0].alive, false);
 });
 
-test('alone takes one player only', () => {
-  assert.throws(() => Engine.createMatch({ mode: 'solo', players: 2, seed: 1 }));
+const still = { held: 0, pressed: 0 }, both = [still, still];
+
+test('Speedy and Step Up take one to four players', () => {
+  for (const mode of ['solo', 'climb']) {
+    assert.equal(Engine.createMatch({ mode, players: 4, seed: 1 }).players.length, 4);
+    assert.throws(() => Engine.createMatch({ mode, players: 5, seed: 1 }));
+  }
+});
+
+test('Speedy rivals: the level comes with time alone, and the last one in the window wins', () => {
+  const match = Engine.createMatch({ mode: 'solo', players: 2, seed: 1 });
+  match.players[0].stats.lines = 20; // rows raise no level for rivals
+  Engine.step(match, both);
+  assert.equal(match.level, 0);
+  match.players[0].motion.doomed = true;
+  Engine.step(match, both);
+  assert.equal(match.over, true);
+  assert.equal(match.winner, 1);
+});
+
+test('Step Up rivals: each climbs with their own rows', () => {
+  const match = Engine.createMatch({ mode: 'climb', players: 2, seed: 1 });
+  match.players[1].stats.lines = 10;
+  Engine.step(match, both);
+  assert.deepEqual(match.players.map(p => [p.level, p.speed, p.times]), [[1, 0, 1], [3, 2, 3]]);
+  assert.equal(match.level, 0);
 });
 
 test('alone: both key sets move the one player', () => {

@@ -9,12 +9,12 @@
   function screenSize() { return { w: window.innerWidth, h: window.innerHeight }; }
   function longSide() { var sc = window.screen || {}; return Math.max(sc.width || 0, sc.height || 0); }
   function playersShown() { return settings.solo ? 1 : settings.players; }
-  // one person with no computer plays Alone;
-  // everybody else, also against the computer, gets the rival games and Together
+  // one person with no computer gets the games that can be played alone;
+  // everybody else, also against the computer, gets them all
   function oneNoCpu() { return settings.solo && settings.cpu === 'none'; }
   function gamesNow() {
     if (oneNoCpu()) return MODES.filter(function (m) { return m.alone; });
-    return MODES.filter(function (m) { return !m.alone; });
+    return MODES;
   }
 
 
@@ -51,7 +51,7 @@
       if (way === 'cpu' && settings.cpu === 'none') settings.cpu = 'easy';
       if (way === 'cpu') settings.players = 2; // you and the computer
       if (way === 'party') settings.players = Math.max(2, settings.players);
-      if (!gamesNow().some(function (m) { return m.id === settings.mode; })) settings.mode = settings.rival;
+      settings.mode = settings.rival; // the game last played with others
     }
     saveSettings();
     go(0);

@@ -161,9 +161,10 @@ RowdyLang.add('th', 'ไทย', {
   'Link Play': 'เล่นผ่านลิงก์',
   'Tutorial': 'บทสอน',
   'Try it': 'ลองดู',
-  'How tough?': 'ยากแค่ไหน?',
   'Website': 'เว็บไซต์',
   'Controls': 'การควบคุม',
   'Play again': 'เล่นอีกครั้ง',
-  'Again': 'อีกครั้ง'
+  'Again': 'อีกครั้ง',
+  'Rivals': 'แข่งกัน',
+  'Together': 'ด้วยกัน'
 });

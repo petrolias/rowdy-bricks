@@ -13,8 +13,6 @@
  "ui/home/first-page.js > ui/controls/touch-buttons.js",
  "ui/home/first-page.js > ui/app/music.js",
  "ui/home/first-page.js > ui/stage/stage.js",
- "ui/choose/cards.js > ui/choose/choices.js",
- "ui/choose/cards.js > ui/choose/pictures.js",
  "ui/choose/cards.js > ui/app/modules.js",
  "ui/choose/cards.js > ui/base/sheet.js",
  "ui/choose/cards.js > ui/choose/pick-neighbour.js",

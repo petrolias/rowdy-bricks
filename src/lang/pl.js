@@ -161,9 +161,10 @@ RowdyLang.add('pl', 'Polski', {
   'Link Play': 'Gra przez sieć',
   'Tutorial': 'Samouczek',
   'Try it': 'Spróbuj',
-  'How tough?': 'Jak trudno?',
   'Website': 'Strona',
   'Controls': 'Sterowanie',
   'Play again': 'Zagraj jeszcze raz',
-  'Again': 'Od nowa'
+  'Again': 'Od nowa',
+  'Rivals': 'Rywale',
+  'Together': 'Razem'
 });

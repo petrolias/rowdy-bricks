@@ -8,7 +8,7 @@ When an ability is added, changed or removed, this page changes in the same pull
 |---|---|
 | Own sets of blocks: pick and draw them | [blocks](../src/blocks/README.md#a-players-own-sets) |
 | Four ways to play: Solo, Vs Computer (four levels), Party Play on one screen, Link Play on several devices | [RULES](game/RULES.md) §6 |
-| Games: Battle, Beat the clock, Hot potato, Race, Team Speedy, Team Step Up, Speedy, Step Up | [RULES](game/RULES.md) §3 |
+| Games: Battle, Beat the clock, Hot potato, Race, Speedy, Step Up (these two alone, as rivals or together) | [RULES](game/RULES.md) §3 |
 | Two sets of blocks: Bricks and Rowdy | [RULES](game/RULES.md) §2 |
 | Skills found in pieces, kept in a pocket | [RULES](game/RULES.md) §4 |
 | Easy, for one player at a time | [RULES](game/RULES.md) §5 |

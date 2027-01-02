@@ -161,9 +161,10 @@ RowdyLang.add('da', 'Dansk', {
   'Link Play': 'Forbundet spil',
   'Tutorial': 'Vejledning',
   'Try it': 'Prøv',
-  'How tough?': 'Hvor svært?',
   'Website': 'Hjemmeside',
   'Controls': 'Styring',
   'Play again': 'Spil igen',
-  'Again': 'Igen'
+  'Again': 'Igen',
+  'Rivals': 'Modstandere',
+  'Together': 'Sammen'
 });

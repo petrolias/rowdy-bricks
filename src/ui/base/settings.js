@@ -8,7 +8,7 @@
   var settings = {
     v: 3, players: 2, solo: true, cpu: 'easy', kind: 'keys', mode: newcomer, rival: newcomer, blocks: Engine.BLOCK_SETS[Engine.BLOCK_SETS.length - 1].id, rounds: 1, easy: [false, false, false, false], arr: null, muted: false,
     theme: PLACES[0].id, music: true, nexts: 2, skits: true, padMaps: null, padSeats: null, lang: null, skills: true, cast: CAST_IDS.slice(0, 4), keys: null, pads: null,
-    choices: {}, last: null
+    choices: {}, last: null, team: {}, variant: {}
   };
   var chosen = { kind: false, rounds: true };
 
@@ -28,8 +28,11 @@
     if (settings.players !== 2) settings.solo = false;
     if (data.kind === 'keys' || data.kind === 'touch') { settings.kind = data.kind; chosen.kind = true; }
     if (Engine.MODES.indexOf(data.mode) >= 0) settings.mode = data.mode;
-    var rival = Engine.MODES.indexOf(data.rival) >= 0 ? data.rival : settings.mode;
-    if (gameOf(rival).rivals) settings.rival = rival;
+    // the game last played with others; whoever was not alone last has it in mode
+    var rival = !(settings.solo && settings.cpu === 'none') ? settings.mode : data.rival;
+    if (Engine.MODES.indexOf(rival) >= 0) settings.rival = rival;
+    if (data.team && typeof data.team === 'object') settings.team = copy(data.team); // which cards stand on Together
+    if (data.variant && typeof data.variant === 'object') settings.variant = copy(data.variant); // and on which of their ways
     // 'plain' and 'all' are what was saved before the sets had ids
     // "Play again" names no set of its own: it takes the chosen one, when there still is one
     var mine = data.blocks === 'own' && data.own ? keptSet(data.own) : null;
@@ -66,7 +69,7 @@
   }
 
   function saveSettings() {
-    if (gameOf(settings.mode).rivals) settings.rival = settings.mode; // a game alone does not replace it
+    if (!(settings.solo && settings.cpu === 'none')) settings.rival = settings.mode; // a game alone does not replace it
     try {
       window.localStorage.setItem(STORE, JSON.stringify(Object.assign({ kindChosen: chosen.kind }, settings)));
     } catch (e) { /* storage is not available here */ }

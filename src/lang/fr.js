@@ -161,9 +161,10 @@ RowdyLang.add('fr', 'Français', {
   'Link Play': 'Jeu relié',
   'Tutorial': 'Tutoriel',
   'Try it': 'Essaie',
-  'How tough?': 'Quelle difficulté ?',
   'Website': 'Site web',
   'Controls': 'Commandes',
   'Play again': 'Rejouer',
-  'Again': 'Encore'
+  'Again': 'Encore',
+  'Rivals': 'Rivaux',
+  'Together': 'Ensemble'
 });

@@ -48,7 +48,7 @@ export const INTERFACES = {
   'skill board': ['step', 'event pile piece over top'],
   'skill lesson': ['words key heard pile', ''],
   'mode rules': ['name', ''],
-  'mode look': ['rule shortRule picture', 'more oldScores'],
+  'mode look': ['rule shortRule picture', 'more oldScores sign'],
   'mechanic rules': ['', 'board start lock clear tick rise out end dropAtOnce'],
   'mechanic look': ['', 'events sounds flights coming awning inWindow over tick label choices signs units track']
 };

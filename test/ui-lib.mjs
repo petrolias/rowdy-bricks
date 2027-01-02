@@ -35,11 +35,32 @@ export async function pickWay(page, sel, how = 'click') {
   await page.locator(sel)[how]();
 }
 // marks a game or a kind of blocks and taps it, as a player does: with a carousel the arrow brings it to the middle first
-export async function choose(page, what, id, how = 'click') {
-  const card = page.locator(`#step [data-${what}="${id}"], #sheetCard [data-${what}="${id}"]`).first();
-  await card.waitFor({ state: 'attached' });
+// brings a card of the carousel to the middle, as a player does
+async function toMiddle(page, what, card, how) {
   const next = page.locator(`.${what === 'game' ? 'games' : what}-carousel .arrow.next`);
   for (let i = 0; i < 12 && await next.count() && await card.getAttribute('aria-pressed') !== 'true'; i++) await next.first()[how]();
+}
+export async function choose(page, what, id, how = 'click') {
+  // some games share a card: it is brought to the middle, and its switches are set
+  if (what === 'game') {
+    const g = await page.evaluate(id => {
+      const all = RowdyEngine.GAMES, way = all.find(x => x.team === id)?.id || id, base = all.find(x => x.id === way).variantOf || way;
+      const family = all.filter(x => x.id === base || x.variantOf === base).flatMap(x => [x.id, x.team]).filter(Boolean);
+      return { way, together: way === id ? '0' : '1', family };
+    }, id);
+    if (g.family.length > 1) {
+      const at = g.family.map(x => `#step [data-game="${x}"], #sheetCard [data-game="${x}"]`).join(', ');
+      await page.locator(at).first().waitFor({ state: 'attached' });
+      await toMiddle(page, what, page.locator(at).first(), how);
+      for (const sel of [`[data-way="${g.way}"]`, `[data-team="${g.together}"]`]) {
+        const b = page.locator(`#step ${sel}, #sheetCard ${sel}`).first();
+        if (await b.count() && await b.getAttribute('aria-pressed') !== 'true') await b[how]();
+      }
+    }
+  }
+  const card = page.locator(`#step [data-${what}="${id}"], #sheetCard [data-${what}="${id}"]`).first();
+  await card.waitFor({ state: 'attached' });
+  await toMiddle(page, what, card, how);
   // the chosen kind of blocks is left alone: a second tap opens what is inside it
   if (what !== 'blocks' || await card.getAttribute('aria-pressed') !== 'true') await card[how]();
 }
@@ -65,8 +86,9 @@ export async function toCards(page, c = {}) {
   await page.locator(`.pick[data-place="${place}"]`).click();
   await page.locator('#next').click();
   if (!c.game && !c.blocks) return;
-  // Solo has one game, already marked
-  if (c.game || !await page.locator('#step [data-game="solo"]').count()) await choose(page, 'game', c.game || 'battle');
+  // Solo has one game, already marked: there Speedy has no switch
+  const alone = await page.locator('#step [data-game="solo"]').count() && !await page.locator('#step [data-team]').count();
+  if (c.game || !alone) await choose(page, 'game', c.game || 'battle');
   if (!c.blocks) return;
   await choose(page, 'blocks', c.blocks); // chosen on the same card as the game
   await page.locator('#start').click();

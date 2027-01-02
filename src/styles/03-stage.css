@@ -288,3 +288,7 @@
 .head.panel.slimcard .rival, .head.panel.slimcard .mybest { font-size: 14px; }
 .head.panel.slimcard .rival .badge { width: 17px; height: 17px; }
 .with-rival .head.panel.slimcard .points small { display: none; }
+
+/* the name of the game, in a corner of every window: faint, and under everything that is said there */
+.gametag { position: absolute; top: 3px; left: 5px; right: 5px; font-size: 11px; line-height: 1.2; font-weight: 700; color: var(--bottle); opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.gametag svg { width: 13px; height: 13px; margin-left: 4px; vertical-align: -2px; }

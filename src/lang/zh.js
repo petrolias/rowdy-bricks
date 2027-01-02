@@ -161,9 +161,10 @@ RowdyLang.add('zh', '简体中文', {
   'Link Play': '联机同乐',
   'Tutorial': '教学',
   'Try it': '试一试',
-  'How tough?': '要多难？',
   'Website': '网站',
   'Controls': '操作',
   'Play again': '再玩一次',
-  'Again': '再来'
+  'Again': '再来',
+  'Rivals': '对战',
+  'Together': '合作'
 });

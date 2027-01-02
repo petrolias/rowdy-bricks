@@ -50,7 +50,7 @@ export function checkSettings(settings, notes) {
     const at = 'gameTypes.' + type.id;
     if (!MODES[type.id]) wrong.push(at + ' has no folder in src/modes/');
     // only a game with stars has that key
-    check(type, keys('id description players sameBricksForAll skills mechanics' + ('stars' in type ? ' stars' : '')), at);
+    check(type, keys('id description players sameBricksForAll skills mechanics' + ('stars' in type ? ' stars' : '') + ('team' in type ? ' team' : '') + ('variantOf' in type ? ' variantOf' : '')), at);
     if (!String(type.description ?? '').trim()) wrong.push(at + '.description is empty: say in one line what the game is');
     check(type.skills, keys(sets), at + '.skills');
     const gives = [];

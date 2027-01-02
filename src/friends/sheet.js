@@ -164,7 +164,7 @@
       ariaLabel(back, 'Back');
       back.addEventListener('click', function () { Sound.unlock(); Sound.play('tick'); net.view = 'host'; drawFriends(); });
       crowd(card);
-      var list = MODES.filter(function (m) { return !m.alone; });
+      var list = MODES;
       if (!list.some(function (m) { return m.id === settings.mode; })) settings.mode = settings.rival;
       // the card of a game starts it: there is no button under the cards
       matchPicks(card, list, drawFriends, function (id) { settings.mode = id; saveSettings(); drawFriends(); startFriends(); });

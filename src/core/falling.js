@@ -172,7 +172,8 @@
 
     function gravityTicks(match, player) {
       var speed = common.fall.secondsPerRow * 60;
-      for (var i = 0; i < match.level && speed > 1; i++) speed *= common.fall.levelTimeFactor;
+      var level = player.speed === undefined ? match.level : player.speed; // some games give everybody a level of their own
+      for (var i = 0; i < level && speed > 1; i++) speed *= common.fall.levelTimeFactor;
       var ticks = Math.max(sec(common.fall.fastestSecondsPerRow), Math.round(speed));
       if (player.easy) ticks = Math.round(ticks * common.easy.fall);
       K.LASTING.forEach(function (skill) {

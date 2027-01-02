@@ -161,9 +161,10 @@ RowdyLang.add('he', 'עברית', {
   'Link Play': 'משחק מקושר',
   'Tutorial': 'הדרכה',
   'Try it': 'נסו',
-  'How tough?': 'כמה קשה?',
   'Website': 'אתר',
   'Controls': 'שליטה',
   'Play again': 'לשחק שוב',
-  'Again': 'שוב'
+  'Again': 'שוב',
+  'Rivals': 'יריבים',
+  'Together': 'ביחד'
 });

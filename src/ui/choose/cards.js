@@ -3,7 +3,6 @@
   /* ================= the cards ================= */
 
   var ASK = ['Who plays?', 'Where?', 'Which game?'];
-  function question(step) { return step === 0 && wayNow() === 'cpu' ? 'How tough?' : ASK[step]; }
 
   function renderCard() {
     var step = view.step, box = $('step');
@@ -19,8 +18,8 @@
     box.textContent = '';
     box.className = 'step' + step;
     $('cards').classList.toggle('fixedtop', step === 1 || (step === 0 && oneNoCpu())); // on Where? and with one player only the list scrolls
-    setText($('ask'), question(step));
-    $('ask').classList.toggle('sr', step === 1 || (step === 0 && oneNoCpu())); // the themes and the faces need the room
+    setText($('ask'), ASK[step]);
+    $('ask').classList.toggle('sr', step > 0 || oneNoCpu()); // the themes, the faces and the games need the room
     var said = document.querySelector('.cardtop > .top-note'); // a module's note belongs to one card only
     if (said) said.remove();
     var dots = $('dots');
@@ -33,7 +32,7 @@
       Sound.play('ready');
       go(cards[i]);
     });
-    [].forEach.call(dots.children, function (b, i) { ariaLabel(b, question(cards[i])); });
+    [].forEach.call(dots.children, function (b, i) { ariaLabel(b, ASK[cards[i]]); });
     ariaLabel(dots, 'Question ' + (cards.indexOf(step) + 1) + ' of ' + cards.length);
     [whoCard, whereCard, lastCard][step](box);
     var list = box.querySelector('.places, .one-faces');
@@ -72,7 +71,6 @@
   function setPlayers(n) {
     settings.solo = false;
     settings.players = n;
-    if (gameOf(settings.mode).alone) settings.mode = settings.rival;
     saveSettings();
     Sound.play('ready');
     renderSetup();
@@ -109,19 +107,6 @@
     seatsBox.style.setProperty('--n', shown);
     for (var p = 0; p < shown; p++) seatCard(seatsBox, p);
 
-    if (wayNow() === 'cpu') {
-      var levels = el('div', 'levels', box);
-      window.RowdyBot.LEVELS.forEach(function (level) {
-        var name = level.charAt(0).toUpperCase() + level.slice(1);
-        var b = pick(levels, 'cpu' + level, settings.cpu === level, levelFace(level), name, function () {
-          settings.cpu = level;
-          if (gameOf(settings.mode).alone) settings.mode = settings.rival;
-          saveSettings();
-          renderSetup();
-        });
-        b.setAttribute('data-cpu', level);
-      });
-    }
     forward(box, 'next', 'Next', function () { go(1); });
   }
 
@@ -355,20 +340,27 @@
   }
 
   // the games, their numbers and the blocks: a choice only marks. The last card and Link Play draw it with this
-  function matchPicks(box, games, redraw, chosen) {
+  function matchPicks(box, games, redraw, chosen, bot) {
     var now = games.some(function (m) { return m.id === settings.mode; }) ? settings.mode : games[0].id;
-    choiceCards(box, 'games', 'games', 'data-game', games.map(function (m) {
-      // the numbers a game lets the players pick stand on its own card
-      var add = m.choices.length ? function (panel) { choiceBars(panel, m.choices, redraw); } : null;
+    var cards = onCards(games);
+    choiceCards(box, 'games', 'games', 'data-game', cards.map(function (card) {
+      var m = card.game;
+      // the numbers a game lets the players pick stand on its own card, and so does its switch
+      var switched = card.ways.length > 1 || !!card.team;
+      var add = switched || bot || m.choices.length ? function (panel) {
+        if (switched) cardSwitches(panel, card, redraw);
+        if (bot) cpuFaces(panel, card, redraw);
+        if (m.choices.length) choiceBars(panel, m.choices, redraw);
+      } : null;
       // the skills this game can hand out with the chosen blocks
       var allowed = SKILLS.filter(function (s) { return (m.skills[Engine.skillSet(settings.blocks)] || []).indexOf(s.id) >= 0; });
       var under = allowed.map(function (s) { return '<span role="img" aria-label="' + Lang.tr(s.name) + '">' + Art.skill(s.id, 30) + '</span>'; }).join('');
-      return { id: m.id, under: under, picture: gamePicture(m.id), label: m.name, noWord: m.alone && games.length === 1, add: add }; // a lone card needs no word
+      return { id: m.id, under: under, picture: card.ways.length > 1 ? sharedPicture() : gamePicture(m.id), label: card.ways.length > 1 ? RowdyCards.cards.games.shared : m.name, noWord: m.alone && cards.length === 1 && card.ways.length === 1, add: add }; // a lone card of one game needs no word
     }), now,
       // a game that only slides to the middle is not explained yet: Start does that
       function (id) { Sound.play('tick'); settings.mode = id; saveSettings(); redraw(); },
       function (id) { Sound.play('tick'); chosen(id); });
-    el('h3', 'blocksask', box, 'Which blocks?');
+    el('h3', 'blocksask sr', box, 'Which blocks?'); // heard, not seen
     whichBlocks(box, redraw);
   }
 
@@ -378,6 +370,6 @@
       settings.mode = id;
       saveSettings();
       renderSetup();
-    });
+    }, wayNow() === 'cpu');
     forward(box, 'start', 'Start now', playNow);
   }

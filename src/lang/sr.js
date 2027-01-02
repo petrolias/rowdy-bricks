@@ -161,9 +161,10 @@ RowdyLang.add('sr', 'Српски', {
   'Link Play': 'Повезана игра',
   'Tutorial': 'Упутство',
   'Try it': 'Пробај',
-  'How tough?': 'Колико тешко?',
   'Website': 'Сајт',
   'Controls': 'Контроле',
   'Play again': 'Играј поново',
-  'Again': 'Поново'
+  'Again': 'Поново',
+  'Rivals': 'Противници',
+  'Together': 'Заједно'
 });

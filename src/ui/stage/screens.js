@@ -77,7 +77,7 @@
   function endRound() {
     var m = session.match;
     releaseEverything();
-    if (m.shared || gameOf(m.mode).alone) { // nobody to beat: a score and the best one
+    if (m.shared || m.players.length === 1) { // nobody to beat: a score and the best one
       var reached = (m.shared ? m.score : m.players[0].score) || 0;
       var people = peopleOf(session.settings), key = scoreKey(m.mode, people);
       var team = session.settings.cast.slice(0, people); // who played it, shown with the best scores
@@ -173,7 +173,7 @@
         if (m.winner !== null && !mod.shutter.querySelector('.podium')) podium(mod.shutter, m.winner);
       } else if (ui.screen === 'matchEnd') {
         if (shared) shutterLines(mod, 'full result', [m.goal ? 'Goal reached!' : 'Level ' + (m.level + 1)]);
-        else if (gameOf(m.mode).alone) shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
+        else if (m.players.length === 1) shutterLines(mod, 'full result', ['Score ' + points(pl.score)]);
         else shutterLines(mod, 'full result', [resultLine(m), m.winner === p ? 'That’s you!' : 'Good game']);
       } else if (!pl.alive) {
         shutterLines(mod, 'full out', ['Out', pl.place ? ordinal(pl.place) + ' place' : '']);
@@ -240,7 +240,7 @@
         RowdyFx.get('confetti').rain(top.at === 0 ? 140 : 60);
         window.requestAnimationFrame(function () { if (cup.isConnected) RowdyFx.get('popIn').start(cup); });
       };
-      if (gameOf(m.mode).alone) {
+      if (m.players.length === 1) {
         title = el('h2', 'big', panel, 'Score ' + points(m.players[0].score));
         newBest();
         if (!top.list.length) podium(panel, 0);

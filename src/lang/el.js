@@ -161,9 +161,10 @@ RowdyLang.add('el', 'Ελληνικά', {
   'Link Play': 'Link Play',
   'Tutorial': 'Tutorial',
   'Try it': 'Δοκίμασέ το',
-  'How tough?': 'Πόσο δύσκολα;',
   'Website': 'Ιστοσελίδα',
   'Controls': 'Χειρισμός',
   'Play again': 'Παίξε ξανά',
-  'Again': 'Ξανά'
+  'Again': 'Ξανά',
+  'Rivals': 'Αντίπαλοι',
+  'Together': 'Μαζί'
 });

@@ -131,7 +131,7 @@
     now.people = seats.map(function (p) { return s.cast[p]; });
     now.rows = seats.reduce(function (sum, p) { return sum + m.players[p].stats.lines; }, 0);
     // a game with nobody to beat counts as won
-    now.won = !!(m.shared || gameOf(m.mode).alone) || seats.indexOf(m.winner) >= 0;
+    now.won = !!(m.shared || m.players.length === 1) || seats.indexOf(m.winner) >= 0;
     return now;
   }
 

@@ -27,7 +27,7 @@
   // the level comes with time (common.fall.secondsPerLevel, or timedLevels) or with rows (rowLevels)
   function renderLevelBar(mod) {
     var m = session.match;
-    if (!gameOf(m.mode).alone && !m.shared) return;
+    if (m.players.length > 1 && !m.shared) return;
     var bar = mod.levelBar || (mod.levelBar = buildLevelBar(mod)), c = mod.cache;
     var since = m.levelClock; // timedLevels: its own length, counted from the last level
     var ticks = since ? since.every : window.RowdyBalance.common.fall.secondsPerLevel * Engine.TICK_HZ;

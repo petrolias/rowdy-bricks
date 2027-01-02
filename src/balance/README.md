@@ -69,7 +69,9 @@ Their order is the order of the games.
 | `description` | one short sentence for the reader; the game does not show it |
 | `players` | fewest and most players |
 | `sameBricksForAll` | `false` = every player gets their own bricks; `true` = all get the same, in the same order. No effect with one player |
-| `stars` | only a game alone: points for one, two and three stars |
+| `team` | the id of the same game played together. The two share one card with a switch, Rivals or Together; one person alone gets only this one |
+| `variantOf` | the id of the game this is another way of. They share one card, with a switch between them |
+| `stars` | points for one, two and three stars, shown to one person alone |
 | `skills` | the skills of the game, for each block set: `bricks`, `rowdy` |
 | `bricks`, `rowdy` | per skill: `{}` = used, with the numbers in `common.skills`. A skill not listed is not used |
 | `mechanics` | what the game is made of ([src/mechanics](../mechanics/README.md)). The order of the keys is the order they act in |
@@ -99,7 +101,7 @@ Every mechanic takes exactly these keys. Lists by player count are `[1 player, 2
 | `floorRise` | `everySeconds` | once it rises, one row this often |
 | `timedLevels` | `secondsPerLevel` | a new level after this many seconds (these games ignore `fall.secondsPerLevel`) |
 | `timedLevels` | `rowsPerLevel` | rows cleared since the last level that bring the next one at once |
-| `rowLevels` | `rowsPerLevel` | rows for the next level of a game alone; the points of a clear are multiplied by the level |
+| `rowLevels` | `rowsPerLevel` | rows for the next level; the points of a clear are multiplied by the level. With several players everybody has a level, a speed and a multiplier of their own |
 | `scoreRace` | `rowsPerLevel` | rows a player clears for their next level |
 | `scoreRace` | `minutes` | how long a race can take: `pick` = the choices before the start, `first` = the one marked |
 | `scoreRace` | `startLevel` | the level everybody starts at (higher = faster pieces), `pick` and `first` as above |

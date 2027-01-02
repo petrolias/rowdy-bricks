@@ -23,7 +23,6 @@
   .carousel .stage { padding: 6px 0; }
   #step.step2 { margin-top: -2px; }
   #step.step2 { gap: 4px; }
-  .step2 .blocksask { font-size: 16px; line-height: 1; }
   .carousel .pick { gap: 2px; padding: 4px; }
   .carousel .pick b { font-size: 18px; }
   .carousel .pick .pic > svg { max-height: 18vh; }

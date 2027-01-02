@@ -103,6 +103,21 @@
     street: street, house: house, cat: cat, brick: brick, // only blocks that a set still deals are drawn
     brickIds: Engine.BLOCK_SETS.reduce(function (ids, set) { return ids.concat(set.blocks.filter(function (id) { return ids.indexOf(id) < 0; })); }, []) };
 
+  // against each other or on one team: a burst with VS, or with a heart. The card before a match and the switch of a game show it
+  var HEART = 'M50 82C20 62 12 46 18 34C25 20 43 22 50 35C57 22 75 20 82 34C88 46 80 62 50 82Z';
+  var BURST = 'M50 0L61 28L88 12L78 41L100 50L78 59L88 88L61 72L50 100L39 72L12 88L22 59L0 50L22 41L12 12L39 28Z';
+  function versusMark(team) {
+    return '<svg class="burst" viewBox="-6 -6 112 112"><path d="' + BURST + '"/>' + (team ? '<path class="vs-heart" d="' + HEART + '"/>' : '') + '</svg>' +
+      (team ? '' : '<b>VS</b>');
+  }
+
+  // the card that games share shows none of them: two friends, a stack of blocks, one still falling
+  function sharedPicture() {
+    var D = DRAW, id = D.brickIds;
+    return svg_('0 0 160 96', D.street('#FFD9A8', '#F5C384') + D.brick(id[0], 58, 81, 9, true) + D.brick(id[1], 78, 81, 9, true) +
+      D.moving('drop', D.brick(id[2], 66, 38, 10)) + D.doll(0, 2, 34, 54, 'happy') + D.doll(1, 104, 34, 54, 'happy'));
+  }
+
   function gamePicture(mode) { return svg_('0 0 160 96', gameOf(mode).picture(DRAW)); }
 
   // the computer's four faces: sleepy, friendly, keen, cool
